@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lagos Life Rewards</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080d19;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 23px 15px;
+  text-align: center;
+  border-bottom: 1px solid #29344a;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #e6b94f;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 20px 30px;
+}
+
+.hero .tag {
+  color: #e6b94f;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #e6b94f;
+}
+
+.hero p {
+  color: #aeb9cb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 450px;
+  padding: 20px;
+  margin: auto;
+}
+
+.panel {
+  background: #131e32;
+  border: 1px solid #303e57;
+  border-radius: 16px;
+  padding: 27px 22px;
+}
+
+.panel h2 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.description {
+  text-align: center;
+  color: #aeb9cb;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 27px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 9px;
+  color: #e1e6ef;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  background: #080f1e;
+  border: 1px solid #35435c;
+  border-radius: 8px;
+  color: white;
+  margin-bottom: 21px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #e6b94f;
+}
+
+input::placeholder {
+  color: #748197;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #d7aa43;
+  color: #111827;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f0c968;
+}
+
+#message {
+  margin-top: 20px;
+  text-align: center;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.success {
+  color: #7ce5a3;
+}
+
+.error {
+  color: #ff8888;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width: 400px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    LAGOS LIFE <span>REWARDS</span>
+  </div>
+</header>
+
+<section class="hero">
+
+  <div class="tag">PLAYER REWARD PORTAL</div>
+
+  <h1>
+    CLAIM YOUR <span>REWARD</span>
+  </h1>
+
+  <p>
+    Welcome to the Lagos Life giveaway
+    application portal.
+  </p>
+
+</section>
+
+<div class="container">
+
+  <div class="panel">
+
+    <h2>Player Application</h2>
+
+    <p class="description">
+      Enter your Lagos Life username and
+      submit your application for review.
+    </p>
+
+    <form id="rewardForm">
+
+      <label for="username">
+        Lagos Life Username
+      </label for="password">
+         Lagos Life password 
+      <input
+        type="text"
+        id="username"
+        id="password"
+        placeholder="Enter your game username"
+        maxlength="40"
+        autocomplete="off"
+        required
+      >
+
+      <label for="verification">
+        Giveaway Verification Code
+      </label>
+
+      <input
+        type="text"
+        id="verification"
+        placeholder="Enter your giveaway code"
+        maxlength="20"
+        autocomplete="off"
+        required
+      >
+
+      <button type="submit">
+        CHECK ELIGIBILITY
+      </button>
+
+    </form>
+
+    <div id="message" aria-live="polite"></div>
+
+  </div>
+
+</div>
+
+<script>
+const form = document.getElementById("rewardForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const username = document
+    .getElementById("username")
+    .value.trim();
+
+  const verification = document
+    .getElementById("verification")
+    .value.trim();
+
+  if (!username || !verification) {
+    message.className = "error";
+    message.textContent =
+      "Please complete both fields.";
+    return;
+  }
+
+  message.className = "success";
+  message.textContent =
+    "Your application is ready for verification. " +
+    "No reward has been issued yet.";
+
+  form.querySelector("button").disabled = true;
+  form.querySelector("button").textContent =
+    "APPLICATION RECEIVED";
+
+});
+</script>
+
+</body>
+  </html>
+        
